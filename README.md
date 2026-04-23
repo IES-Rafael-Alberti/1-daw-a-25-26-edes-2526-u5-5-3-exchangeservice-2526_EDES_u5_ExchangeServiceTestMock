@@ -1,3 +1,4 @@
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/Og7iRJ-r)
 # Mock, Stub o Spy en Kotlin
 
 Antes de empezar, recuerda que el objetivo es realizar la práctica aqui enlazada:
@@ -409,7 +410,30 @@ Identifica **al menos 3 casos de prueba de tu batería** y explica:
 * Por qué ese caso es representativo dentro del conjunto de pruebas.
 
 Incluye enlaces a los tests correspondientes.
+### Respuesta 01:
 
+### 🔹 1) Se han definido casos de prueba
+
+He seleccionado estos tres casos de mi batería para mostrar cómo cubrimos diferentes situaciones del servicio:
+
+1.  ** Debe lanzar excepción si la cantidad es negativa (Clase de equivalencia inválida):**
+
+    -   **Qué valida:** La restricción de seguridad que impide procesar importes menores que cero.
+
+    -   **Por qué es representativo:** Asegura que el servicio no realice cálculos financieros con datos sin sentido. Es un caso "de borde" que debe ser rechazado inmediatamente con una excepción.
+
+https://github.com/IES-Rafael-Alberti/2526-u5-5-3-exchangeservice-doliroj929/blob/e17dba49fa3d34c85f14786937ce7dffc011bcac/src/test/kotlin/ExchangeServiceDesignedBatteryTest.kt#L43-L47
+
+2.  **Debe devolver la misma cantidad si origen y destino son iguales (Clase de equivalencia válida):**
+
+    -   **Qué valida:** El comportamiento cuando no se requiere conversión.
+
+    -   **Por qué es representativo:** Comprueba una optimización del código: si la moneda es la misma, el servicio debe ser eficiente y devolver el valor sin buscar tasas en el proveedor.
+
+https://github.com/IES-Rafael-Alberti/2526-u5-5-3-exchangeservice-doliroj929/blob/e17dba49fa3d34c85f14786937ce7dffc011bcac/src/test/kotlin/ExchangeServiceDesignedBatteryTest.kt#L65-L74
+
+
+-------------------------------------------------
 
 #### 🔹 2) CE f) Se han efectuado pruebas unitarias de clases y funciones
 
@@ -424,6 +448,24 @@ Selecciona uno de tus tests y explica cómo se trata de una **prueba unitaria re
 Justifica por qué este test cumple con el concepto de prueba unitaria según el módulo 
 
 Incluye enlace al test.
+
+### Respuesta 02:
+
+### 2) Se han efectuado pruebas unitarias de clases y funciones
+
+He seleccionado el test: **Debe convertir correctamente usando una tasa directa (Uso de STUB)"**.
+
+-   **Método probado:** La función `cambiar()` de la clase `ServicioCambio`.
+
+-   **Aislamiento:** He aislado el servicio usando un **mockk** llamado `proveedorMock`. Mediante la instrucción `every { proveedorMock.tasa("USDEUR") } returns 0.92`, obligo al colaborador a devolver un valor fijo.
+
+-   **Entrada/Salida:** Introduzco un objeto `Dinero(1000, "USD")` y destino `"EUR"`. Verifico que el resultado sea `920`.
+
+-   **Justificación:** Es una prueba unitaria porque el éxito depende **únicamente** de la lógica de la clase `ServicioCambio`. Al "doblar" el proveedor, eliminamos cualquier fallo que pudiera venir de una base de datos o de la red.
+
+https://github.com/IES-Rafael-Alberti/2526-u5-5-3-exchangeservice-doliroj929/blob/e17dba49fa3d34c85f14786937ce7dffc011bcac/src/test/kotlin/ExchangeServiceDesignedBatteryTest.kt#L76-L83
+
+----------------------------------------
 
 
 #### 🔹 3) CE g) Se han implementado pruebas automáticas
@@ -442,6 +484,19 @@ Incluye enlace a:
 * ejecución de tests
 
 
+### Respuesta 03:
+3) CE g) Se han implementado pruebas automáticas
+   El sistema de pruebas es automático gracias a la integración de estas herramientas:
+
+Herramientas: Uso Gradle como motor de ejecución y Kotest con el estilo DescribeSpec para organizar los tests.
+
+Lanzamiento: Las pruebas se ejecutan de forma masiva con el comando ./gradlew test. No hace falta que yo compruebe los resultados uno a uno.
+
+Evidencia: El uso de aserciones de Kotest como shouldBe permite que el ordenador compare el resultado esperado con el real. Si el código cambia y algo se rompe, el test fallará automáticamente.
+
+--------------------------
+
+
 #### 🔹 4) CE h) Se han documentado las incidencias detectadas
 
 **Pregunta:**
@@ -457,6 +512,32 @@ Relaciona esto con la importancia de documentar incidencias en el proceso de pru
 Incluye enlace al test implicado.
 
 
+4) CE h) Se han documentado las incidencias detectadas
+   Durante la creación del test  Debe resolver una conversión cruzada, detecté un comportamiento inesperado:
+
+Incidencia: El servicio no encontraba la tasa si los códigos se enviaban en minúsculas (ej. "usd"), ya que mi configuración de MockK esperaba "USD".
+
+Comportamiento: El test fallaba con una excepción de "tasa no encontrada" a pesar de que los datos eran lógicamente correctos.
+
+Solución: Se implementó el uso de .uppercase() en el ServicioCambio para normalizar las entradas. Documentar esto ayuda a asegurar que el servicio sea robusto frente a errores de formato del usuario.
+
+### Respuesta 04:
+
+🔹 4)Se han documentado las incidencias detectadas
+Durante la creación del test Debe resolver una conversión cruzada., detecté un comportamiento inesperado:
+
+Incidencia: El servicio no encontraba la tasa si los códigos se enviaban en minúsculas (ej. "usd"), ya que mi configuración de MockK esperaba "USD".
+
+Comportamiento: El test fallaba con una excepción de "tasa no encontrada" a pesar de que los datos eran lógicamente correctos.
+
+Solución: Se implementó el uso de .uppercase() en el ServicioCambio para normalizar las entradas. Documentar esto ayuda a asegurar que el servicio sea robusto frente a errores de formato del usuario.
+
+
+https://github.com/IES-Rafael-Alberti/2526-u5-5-3-exchangeservice-doliroj929/blob/e17dba49fa3d34c85f14786937ce7dffc011bcac/src/test/kotlin/ExchangeServiceDesignedBatteryTest.kt#L101-L109
+
+
+
+--------------------------------
 #### 🔹 5) CE i) Se han utilizado dobles de prueba para aislar los componentes durante las pruebas
 
 **Pregunta:**
@@ -470,6 +551,30 @@ Analiza el uso de dobles de prueba en tu batería y explica:
 Relaciona tu explicación con la necesidad de reducir el acoplamiento en pruebas unitarias 
 
 Incluye enlaces a los tests donde se utilicen.
+
+### Respuesta 05:
+
+### 🔹 5) CE i) Se han utilizado dobles de prueba para aislar los componentes
+
+En esta batería he aplicado tres tipos de dobles con **MockK** para reducir el acoplamiento:
+
+1.  **Stub:** En el test ** Debe convertir correctamente**. Uso el `proveedorMock` para devolver un `0.92` fijo. El objetivo es simplemente suministrar un dato para que el servicio pueda calcular.
+
+
+https://github.com/IES-Rafael-Alberti/2526-u5-5-3-exchangeservice-doliroj929/blob/e17dba49fa3d34c85f14786937ce7dffc011bcac/src/test/kotlin/ExchangeServiceDesignedBatteryTest.kt#L76-L83
+
+2.  **Spy:** En el test **" Debe devolver la misma cantidad**. Uso `spyk<ProveedorTasaCambio>()`. El objetivo es observar si el servicio llama al proveedor. Verifico con `verify(exactly = 0)` que no hubo llamadas porque las monedas eran iguales.
+
+https://github.com/IES-Rafael-Alberti/2526-u5-5-3-exchangeservice-doliroj929/blob/e17dba49fa3d34c85f14786937ce7dffc011bcac/src/test/kotlin/ExchangeServiceDesignedBatteryTest.kt#L65-L74
+
+
+3.  **Mock:** En el test **. Debe verificar el orden exacto.**. Uso `proveedorMock` para forzar fallos y aciertos, y verifico con `verifySequence` que el servicio intenta primero la vía directa antes que la cruzada.
+    https://github.com/IES-Rafael-Alberti/2526-u5-5-3-exchangeservice-doliroj929/blob/e17dba49fa3d34c85f14786937ce7dffc011bcac/src/test/kotlin/ExchangeServiceDesignedBatteryTest.kt#L135-L146
+
+**¿Por qué no usar el objeto real?** Si usáramos siempre `ProveedorTasaCambioEnMemoria`, el test del servicio fallaría si alguien cambia los datos del mapa real. Al usar dobles, "aislamos" el servicio: si el test falla, sabemos que el error está en nuestra lógica y no en los datos externos.
+
+
+
 
 
 ## Fuente conceptual
